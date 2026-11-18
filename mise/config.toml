@@ -130,6 +130,10 @@ task = "latest"
 buf = "latest"
 rclone = "latest"
 restic = "latest"
+rust = "latest"
+semgrep = "latest"
+fzf = "latest"
+"pypi:repowise" = "latest"
 
 # mitmproxy — downloads.mitmproxy.org, and macOS wants arm64 where Linux wants aarch64.
 [tools."http:mitmproxy"]
