@@ -1,7 +1,8 @@
 {
-  "lastChangelogVersion": "1.5.0",
-  "packages": [
-    "../../.local/share/mise/installs/npm-dietrichgebert-ponytail/latest/node_modules/@dietrichgebert/ponytail"
-  ],
-  "hideThinkingBlock": false
+	"lastChangelogVersion": "1.5.0",
+	"packages": [
+		"../../.local/share/mise/installs/npm-dietrichgebert-ponytail/latest/node_modules/@dietrichgebert/ponytail",
+		"../../.local/share/mise/installs/npm-pi-multiline/latest/node_modules/pi-multiline"
+	],
+	"hideThinkingBlock": true
 }
