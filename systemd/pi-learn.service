@@ -1,0 +1,7 @@
+[Unit]
+Description=Pi learn review: distill user interaction methods from sessions
+
+[Service]
+Type=oneshot
+ExecStart=%h/.pi/agent/review-sessions.sh
+TimeoutStartSec=900

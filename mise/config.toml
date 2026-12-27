@@ -36,8 +36,11 @@ root = "mise"
 target = "~/.config/mise"
 mode = "symlink"
 
-# symlink-each (per-file link) so pi's runtime state stays local: auth.json,
-# trust.json, models-store.json and sessions/ are never pulled into the repo.
+# symlink-each (per-file link): pi's config and pi-learn tooling (index/review
+# scripts, review prompt, session-index usage guide) are tracked here; runtime
+# state stays local — auth.json, trust.json, models-store.json, sessions/,
+# sessions.sqlite, memory.md, feedback.md, review-logs/ and .review-watermark
+# never enter the repo.
 [dotfile_groups.pi]
 root = "pi"
 target = "~/.pi/agent"
@@ -47,6 +50,14 @@ mode = "symlink-each"
 root = "sway"
 target = "~/.config/sway"
 mode = "symlink"
+
+# symlink-each: only unit files are tracked; enablement (.wants/ dirs, full of
+# distro/snap links) stays machine-local — `systemctl --user enable
+# pi-learn.timer` on a new machine.
+[dotfile_groups.systemd]
+root = "systemd"
+target = "~/.config/systemd/user"
+mode = "symlink-each"
 
 [dotfile_groups.waybar]
 root = "waybar"
@@ -71,7 +82,7 @@ mode = "symlink"
 # put `[bootstrap] dotfile_groups = [...]` in its ~/.config/mise/config.local.toml
 # (gitignored). Unlisted groups are left alone.
 [bootstrap]
-dotfile_groups = ["fish", "git", "mise", "pi", "tmux", "helix"]
+dotfile_groups = ["fish", "git", "mise", "pi", "tmux", "helix", "systemd"]
 
 [settings]
 lockfile = true          # record checksums in mise.lock (replaces proto checksum-file)
@@ -110,7 +121,6 @@ kubectl                                           = "latest"
 kubectx                                           = "latest"
 lazygit                                           = "latest"
 node                                              = "latest"
-"npm:@dietrichgebert/ponytail"                    = "latest"
 "npm:yaml-language-server"                        = "latest"
 opentofu                                          = "latest"
 pi                                                = "latest"
@@ -132,23 +142,21 @@ helm = "latest"
 terraform-ls = "latest"
 yq = "latest"
 ty = "latest"
-"aqua:dlvhdr/gh-dash" = "latest"
 hunk = "latest"
-"aqua:dlvhdr/diffnav" = "latest"
 task = "latest"
 buf = "latest"
 rclone = "latest"
 restic = "latest"
 rust = "latest"
-semgrep = "latest"
 fzf = "latest"
-"pypi:repowise" = "latest"
 sd = "latest"
 tokei = "latest"
 poetry = "latest"
-"github:gammons/slk" = "latest"
 gum = "latest"
 "npm:bash-language-server" = "latest"
+"aqua:Zxilly/go-size-analyzer" = "latest"
+"npm:actions-up" = "latest"
+golangci-lint = "latest"
 
 # mitmproxy — downloads.mitmproxy.org, and macOS wants arm64 where Linux wants aarch64.
 [tools."http:mitmproxy"]

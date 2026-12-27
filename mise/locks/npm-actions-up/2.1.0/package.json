@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "@dietrichgebert/ponytail": "5.3.3"
+    "actions-up": "2.1.0"
   }
 }

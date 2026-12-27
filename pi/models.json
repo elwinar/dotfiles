@@ -1,10 +1,10 @@
 {
 	"providers": {
 		"codix": {
-			"baseUrl": "https://iliad.codix.scw.eu/v1",
+			"baseUrl": "https://codix.datax.iliad.fr/v1",
 			"api": "openai-completions",
-			"apiKey": "$CODIX_ILIAD_KEY",
-			"models": [{ "id": "codiX-agent" }]
+			"apiKey": "$CODIX_KEY",
+			"models": [{ "id": "pro" }, { "id": "medium" }]
 		}
 	}
 }

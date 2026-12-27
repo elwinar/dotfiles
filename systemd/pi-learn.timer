@@ -1,0 +1,9 @@
+[Unit]
+Description=Pi learn review: daily headless review of user sessions into memory.md
+
+[Timer]
+OnCalendar=*-*-* 09:30
+Persistent=true
+
+[Install]
+WantedBy=timers.target
