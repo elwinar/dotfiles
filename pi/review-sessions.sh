@@ -13,7 +13,6 @@ MEMORY="$AGENT_DIR/memory.md"
 WATERMARK="$AGENT_DIR/.review-watermark"
 PROMPT_SRC="$AGENT_DIR/review-instructions.md"
 PI="$HOME/.local/share/mise/shims/pi"
-MODEL="codix/medium"
 LOGDIR="$AGENT_DIR/review-logs"
 KEEP_LOGS=14
 
@@ -35,7 +34,7 @@ mkdir -p "$LOGDIR"
 RUNLOG="$LOGDIR/$(date '+%Y%m%d-%H%M').log"
 {
   echo "# pi-learn run $(date '+%Y-%m-%d %H:%M:%S')"
-  echo "since: $SINCE / sessions: ${#FILES[@]} / model: $MODEL / pi: $("$PI" --version 2>/dev/null || echo unknown)"
+  echo "since: $SINCE / sessions: ${#FILES[@]} / pi: $("$PI" --version 2>/dev/null || echo unknown)"
 } > "$RUNLOG"
 
 # Refresh the session index (FTS5) so the reviewer can verify entries against
@@ -65,17 +64,8 @@ PROMPT="$(mktemp)"
   printf '%s\n' "${FILES[@]}"
 } > "$PROMPT"
 
-# Wait for the provider to be reachable (bounded; boot catch-up insurance).
-BASEURL="$(jq -r '.providers.codix.baseUrl' "$AGENT_DIR/models.json" 2>/dev/null || true)"
-if [ -n "$BASEURL" ] && command -v curl >/dev/null 2>&1; then
-  for _ in $(seq 1 12); do
-    curl -sS -o /dev/null --max-time 5 "$BASEURL" 2>/dev/null && break
-    sleep 5
-  done
-fi
-
 ERROUT="$(mktemp)"
-OUTPUT="$(cd "$HOME" && timeout 900 "$PI" --model "$MODEL" -p "@$PROMPT" --mode text --no-mcp 2>"$ERROUT")"
+OUTPUT="$(cd "$HOME" && timeout 900 "$PI" -p "@$PROMPT" --mode text --no-mcp 2>"$ERROUT")"
 RC=$?
 rm -f "$PROMPT"
 {

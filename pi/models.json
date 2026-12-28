@@ -1,10 +1,75 @@
 {
+	"$schema": "https://pi.dev/schemas/models.schema.json",
 	"providers": {
 		"codix": {
 			"baseUrl": "https://codix.datax.iliad.fr/v1",
 			"api": "openai-completions",
 			"apiKey": "$CODIX_KEY",
-			"models": [{ "id": "pro" }, { "id": "medium" }]
+			"compat": {
+				"supportsStrictMode": true,
+				"supportsMidConvoSystemMessages": true
+			},
+			"models": [
+				{
+					"id": "pro",
+					"input": ["text", "image"],
+					"contextWindow": 256000,
+					"maxTokens": 24576,
+					"reasoning": true,
+					"thinkingLevelMap": {
+						"off": "none",
+						"minimal": null,
+						"medium": null,
+						"max": "max"
+					}
+				},
+				{
+					"id": "medium",
+					"input": ["text", "image"],
+					"contextWindow": 256000,
+					"maxTokens": 32768,
+					"reasoning": true,
+					"thinkingLevelMap": {
+						"off": "none",
+						"minimal": null,
+						"high": null,
+						"xhigh": "xhigh"
+					}
+				}
+			]
+		},
+		"hutch": {
+			"baseUrl": "https://hutch.infra.scaleway.ai/v1",
+			"api": "openai-completions",
+			"apiKey": "$GENAI_KEY",
+			"compat": {
+				"supportsStrictMode": true,
+				"supportsMidConvoSystemMessages": true
+			},
+			"models": [
+				{
+					"id": "deepseek-v4.1-flash-1214",
+					"input": ["text", "image"],
+					"contextWindow": 1048576,
+					"reasoning": true,
+					"thinkingLevelMap": {
+						"off": "none",
+						"minimal": null,
+						"max": "max"
+					}
+				},
+				{
+					"id": "deepseek-v4.1-flash-1017",
+					"input": ["text", "image"],
+					"contextWindow": 1048576,
+					"reasoning": true,
+					"thinkingLevelMap": {
+						"off": "none",
+						"minimal": null,
+						"max": "max"
+					}
+				}
+			]
 		}
 	}
 }
